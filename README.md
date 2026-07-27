@@ -1,76 +1,95 @@
-# Anonymous Doubt Box — Phase 4
+# 🕵️ Anonymously Doubt Asking Portal
 
-Three roles, all with real logins:
-- **Student** — signs up, fills a profile (name, roll number required; class/section/year optional), then requests to join a subject with a Join Code + Password. Waits for teacher approval, then posts doubts anonymously.
-- **Teacher** — signs up, fills a profile (name, profession, contact), creates subjects. Gets a Join Code + Password (for students) and a separate Incharge Code (for the Class Incharge). Approves/declines join requests, sees a live roster, replies to and can edit/delete doubts — but never sees student identities.
-- **Class Incharge** — signs up, links to a subject using the Join Code + Incharge Code. Sees all doubts anonymously by default — identity is only revealed for doubts that have been **Reported**, and can mark them Reviewed once handled.
+A classroom-friendly web app that lets students ask academic doubts **completely anonymously** — with AI-assisted subject tagging, real-time answers, and accountability built in for the rare case of misuse.
 
-## Pages
+**🔗 Live demo:** [anonymous-doubt-asking-s-f37b3.web.app](https://anonymous-doubt-asking-s-f37b3.web.app)
 
-- `login.html` — landing page, choose Student / Teacher / Incharge
-- `student.html` + `student.js` — student login, profile setup, request to join a subject
-- `teacher.html` + `teacher.js` — teacher login, profile setup, create subjects, view/copy codes, stats
-- `incharge.html` + `incharge.js` — incharge login, link to a subject via codes
-- `group.html` + `group.js` — the shared doubt board; behavior adapts based on who's viewing (teacher / incharge / accepted student / pending student)
-- `moderation.js` — word-blocklist + optional AI toxicity check (Perspective API, not yet configured)
-- `classify.js` — optional AI auto subject-tagging (Gemini API, not yet configured)
-- `firebase-config.js` — Firebase connection
-- `style.css` — all styling
+---
 
-**No longer used, safe to delete:** `join.html`, `join.js` (superseded by student.html), `index.html`, `script.js` (Phase 1 leftovers)
+## ✨ Why this exists
 
-## Firestore structure
+Many students hesitate to ask questions in class out of fear of judgement or embarrassment. This app removes that barrier: doubts are posted with no name attached, visible in real time to the whole class — while still giving a trusted **Class Incharge** the ability to investigate a *specific* doubt if it's ever reported for misuse.
+
+## 🎯 Features
+
+- 🎓 **Three roles** — Student, Teacher, and Class Incharge, each with their own login
+- 🕶️ **True anonymity** — doubts show only as "Student 1", "Student 2", etc., never a real name
+- 🔑 **Password-protected, teacher-approved joining** — students request access with a Join Code + Password; teacher approves each one
+- 👥 **Live roster & join requests** — teachers see who's asking to join and who's already in, in real time
+- 🤖 **AI subject classification** — every doubt is auto-tagged (Math, Physics, etc.) using Google's Gemini API
+- 🛡️ **Word-blocklist moderation** — on both student doubts and teacher replies
+- 🚩 **Report & reveal** — any doubt can be reported; only then can the Incharge see who posted it
+- 🔥 **Daily streaks** — Snapchat-style streak for consistent doubt-asking
+- ✏️ **Edit/delete controls** — students can edit/delete their own doubt within 1 hour; teachers can edit/delete replies or doubts anytime
+- 📧 **Real auth** — email/password login, email verification, and password reset, all via Firebase Authentication
+- 🎨 Clean, vibrant, mobile-friendly UI
+
+## 🧱 Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, Vanilla JavaScript |
+| Backend / Database | Firebase Firestore (real-time NoSQL) |
+| Auth | Firebase Authentication |
+| Hosting | Firebase Hosting |
+| AI | Google Gemini API (subject classification) |
+| Fonts | Google Fonts (Kalam, Inter) |
+
+## 🚀 Getting Started (Local Setup)
+
+1. **Clone this repo**
+   ```bash
+   git clone https://github.com/<your-username>/<your-repo>.git
+   cd <your-repo>
+   ```
+
+2. **Create a Firebase project**
+   - Go to the [Firebase Console](https://console.firebase.google.com)
+   - Create a project, enable **Firestore Database** and **Authentication (Email/Password)**
+
+3. **Add your Firebase config**
+   - Copy your web app's `firebaseConfig` object
+   - Paste it into `firebase-config.js`, replacing the placeholder values
+
+4. **(Optional) Enable AI subject classification**
+   - Get a free key from [Google AI Studio](https://aistudio.google.com/apikey)
+   - Add it to `ai-config.js` as `GEMINI_API_KEY`
+
+5. **Run locally**
+   - This app needs to be served over `http://`, not opened via `file://` (Firebase Auth requires it)
+   - Easiest: install the **Live Server** VS Code extension → right-click `login.html` → "Open with Live Server"
+
+6. **Deploy (optional)**
+   ```bash
+   npm install -g firebase-tools
+   firebase login
+   firebase deploy --project <your-project-id>
+   ```
+
+## 📁 Project Structure
 
 ```
-groups (collection)
-  {groupId}
-    teacherId, subjectName, joinCode, joinPassword, maxStudents
-    inchargeCode, inchargeId (null until an Incharge links)
-    createdAt
-
-    joinRequests (subcollection)
-      {studentUid}
-        studentUid, studentName, studentRoll
-        status: "pending" | "accepted" | "rejected"
-        requestedAt
-
-    doubts (subcollection)
-      {doubtId}
-        text, subject, reply, createdAt, repliedAt
-        studentUid, studentName, studentRoll   ← hidden, only shown to Incharge on flagged doubts
-        flagged, flaggedAt, reviewed
-
-students (collection)
-  {uid}: fullName, rollNumber, class, section, year, createdAt
-
-teachers (collection)
-  {uid}: fullName, profession, contactNo, createdAt
+├── login.html / student.html / teacher.html / incharge.html   → role entry points
+├── group.html                                                  → shared live doubt board
+├── *.js                                                         → matching logic per page
+├── moderation.js                                                → word-blocklist filter
+├── classify.js                                                  → AI subject classification
+├── ai-config.js                                                 → shared API key config
+├── firebase-config.js                                           → Firebase connection
+├── firestore.rules                                               → database security rules
+└── style.css                                                    → all styling
 ```
 
-## Important limitation (be upfront about this in your report)
+## ⚠️ Known Limitations
 
-Student identity is hidden from other viewers **at the application/UI level**, not enforced by database security rules (Firestore is in open test-mode for simplicity). A technically skilled person could still query the database directly. For real deployment, this needs proper Firestore Security Rules — a good "future work" item for your report.
+- Identity-hiding is enforced at the **application level**, not via fully field-restricted database rules — see `firestore.rules` for the current (basic) security tier
+- No file/photo/PDF attachment support (Firebase Storage now requires a billing account to enable)
+- AI features are optional and degrade gracefully if no API key is configured
 
-## Test it end to end (use 3 separate browsers or logged-out/logged-in cycles)
+## 📄 License
 
-1. **Teacher**: sign up → profile → create a subject, set Max Students to `2` for testing → copy Code/Password/Incharge code via the Copy buttons
-2. **Incharge**: sign up → link using Join Code + Incharge Code
-3. **Student A**: sign up → profile (name + roll number) → join using Code + Password → lands on "⏳ Waiting for approval"
-4. **Teacher**: open the subject → see the pending request → click **Accept**
-5. **Student A**: screen auto-updates to the doubt board (no refresh needed) → post a doubt
-6. **Teacher**: reply to the doubt → then edit that reply → confirm it updates
-7. **Student A** (or anyone): click **🚩 Report this doubt**
-8. **Incharge**: see the 🚩 Reported badge, reveal name + roll number, click **Mark Reviewed**
-9. **Teacher**: click **🗑️ Delete** on any doubt → confirm it's removed
-10. Try accepting a 3rd student past your Max Students of 2 → **Accept** should be disabled
+This project is open for learning and portfolio use. Feel free to fork and adapt it.
 
-## Before deploying this publicly
+## 🙋 About
 
-Firestore's "test mode" allows anyone to read/write your database with no restrictions — fine for development, not for a live/public deployment. Look up "Firestore Security Rules" before sharing a real link.
-
-## Optional AI features (not required, ready to enable)
-
-- `moderation.js` — set `PERSPECTIVE_API_KEY` for real AI toxicity detection (Google Perspective API, free)
-- `classify.js` — set `GEMINI_API_KEY` for AI auto subject-tagging (Google Gemini API, free)
-
-Both fail gracefully and are skipped silently if no key is set.
+Built as a personal learning project exploring full-stack development, Firebase, role-based access control, and practical AI integration in an education-focused app.
