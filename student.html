@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student — Anonymously Doubt Asking Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>🎓 Student</h1>
+    <p id="headerSub">Log in to join your subjects</p>
+  </header>
+
+  <main>
+    <!-- Step 1: Login / Sign up -->
+    <section class="card" id="authSection">
+      <h2 id="authTitle">Log In</h2>
+      <label for="email">Email</label>
+      <input type="email" id="email">
+
+      <label for="password">Password</label>
+      <input type="password" id="password">
+
+      <button id="authActionBtn">Log In</button>
+      <p class="error-msg" id="authError"></p>
+      <p style="text-align:center; margin-top:10px;">
+        <button class="link-btn" id="toggleAuthMode">Need an account? Sign up</button>
+      </p>
+      <p style="text-align:center; margin-top:6px;">
+        <button class="link-btn" id="forgotPasswordBtn">Forgot password?</button>
+      </p>
+    </section>
+
+    <!-- Shown after sign-up, until the student clicks the verification link in their email -->
+    <section class="card" id="verifySection" style="display:none;">
+      <h2>Verify Your Email</h2>
+      <p>We've sent a verification link to your email. Please click it, then come back and press "I've Verified".</p>
+      <button id="resendVerifyBtn">Resend Verification Email</button>
+      <button id="checkVerifyBtn">I've Verified — Continue</button>
+      <p class="error-msg" id="verifyError"></p>
+    </section>
+
+    <!-- Step 2: Profile completion (shown once, first time) -->
+    <section class="card" id="profileSection" style="display:none;">
+      <h2>Complete Your Profile</h2>
+      <p style="font-size:0.85rem; color:var(--slate);">This is only visible to your Class Incharge if a doubt you post is reported.</p>
+
+      <label for="fullName">Full Name *</label>
+      <input type="text" id="fullName" placeholder="e.g.  Aakash J ">
+
+      <label for="rollNumber">Roll Number *</label>
+      <input type="text" id="rollNumber" placeholder="e.g. 23CS045">
+
+      <label for="studentClass">Class</label>
+      <input type="text" id="studentClass" placeholder="e.g. 10">
+
+      <label for="section">Section</label>
+      <input type="text" id="section" placeholder="e.g. B">
+
+      <label for="year">Year</label>
+      <input type="text" id="year" placeholder="e.g. 2026">
+
+      <button id="saveProfileBtn">Save & Continue</button>
+      <p class="error-msg" id="profileError"></p>
+    </section>
+
+    <!-- Step 3: Join a subject -->
+    <section class="card join-card" id="joinSection" style="display:none;">
+      <div class="top-bar" style="padding:0 0 12px;">
+        <span id="welcomeMsg"></span>
+        <button id="logoutBtn">Log Out</button>
+      </div>
+
+      <h2>Join a Subject</h2>
+      <label for="joinCode">Join Code</label>
+      <input type="text" id="joinCode" class="join-input" placeholder="e.g. PHY10B-X7K2">
+
+      <label for="joinPassword">Password</label>
+      <input type="text" id="joinPassword" placeholder="Password given by your teacher">
+
+      <button id="joinBtn">Join Subject</button>
+      <p class="error-msg" id="joinError"></p>
+    </section>
+
+    <!-- Step 4: List of subjects this student has joined/requested -->
+    <section class="card" id="mySubjectsSection" style="display:none;">
+      <h2>My Subjects</h2>
+      <div id="mySubjectsList">Loading...</div>
+    </section>
+
+    <p style="text-align:center;"><a href="login.html">&larr; Back</a></p>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="student.js"></script>
+</body>
+</html>

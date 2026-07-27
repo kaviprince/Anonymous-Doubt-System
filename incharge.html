@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class Incharge — Anonymous Doubt Box</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>🛡️ Class Incharge</h1>
+    <p>Moderate flagged doubts across your subjects</p>
+  </header>
+
+  <main>
+    <section class="card" id="authSection">
+      <h2 id="authTitle">Log In</h2>
+      <label for="email">Email</label>
+      <input type="email" id="email">
+
+      <label for="password">Password</label>
+      <input type="password" id="password">
+
+      <button id="authActionBtn">Log In</button>
+      <p class="error-msg" id="authError"></p>
+      <p style="text-align:center; margin-top:10px;">
+        <button class="link-btn" id="toggleAuthMode">Need an account? Sign up</button>
+      </p>
+      <p style="text-align:center; margin-top:6px;">
+        <button class="link-btn" id="forgotPasswordBtn">Forgot password?</button>
+      </p>
+    </section>
+
+    <!-- Shown after sign-up, until the incharge clicks the verification link in their email -->
+    <section class="card" id="verifySection" style="display:none;">
+      <h2>Verify Your Email</h2>
+      <p>We've sent a verification link to your email. Please click it, then come back and press "I've Verified".</p>
+      <button id="resendVerifyBtn">Resend Verification Email</button>
+      <button id="checkVerifyBtn">I've Verified — Continue</button>
+      <p class="error-msg" id="verifyError"></p>
+    </section>
+
+    <div id="dashboardSection" style="display:none;">
+      <div class="top-bar">
+        <span id="welcomeMsg"></span>
+        <button id="logoutBtn">Log Out</button>
+      </div>
+
+      <section class="card">
+        <h2>Link to a Subject</h2>
+        <label for="linkJoinCode">Join Code</label>
+        <input type="text" id="linkJoinCode" placeholder="e.g. PHY10B-X7K2">
+
+        <label for="linkInchargeCode">Incharge Code</label>
+        <input type="text" id="linkInchargeCode" placeholder="Given to you by the teacher">
+
+        <button id="linkBtn">Link Subject</button>
+        <p class="error-msg" id="linkError"></p>
+      </section>
+
+      <section class="card">
+        <h2>Your Linked Subjects</h2>
+        <div id="groupList">Loading...</div>
+      </section>
+    </div>
+
+    <p style="text-align:center;"><a href="login.html">&larr; Back</a></p>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="incharge.js"></script>
+</body>
+</html>

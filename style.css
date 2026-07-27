@@ -1,0 +1,629 @@
+/* ============================================
+   Anonymous Doubt Box — Clean & Vibrant design system
+   ============================================ */
+
+:root {
+  --primary: #6D28D9;      /* vibrant violet */
+  --primary-dark: #5B21B6;
+  --secondary: #2563EB;    /* vibrant blue */
+  --accent: #F43F5E;       /* coral/pink for highlights */
+  --teal: #0D9488;         /* teal for positive actions */
+  --bg: #F7F6FB;
+  --surface: #FFFFFF;
+  --text: #1E1B2E;
+  --slate: #6B7280;
+  --slate-light: #9CA3AF;
+  --border: #E9E7F5;
+  --confirm: #059669;
+  --confirm-bg: #DCFCE7;
+  --alert: #DC2626;
+  --alert-bg: #FEE2E2;
+  --warn: #D97706;
+  --warn-bg: #FEF3C7;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  margin: 0;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+h1, h2 {
+  font-family: 'Kalam', cursive;
+  font-weight: 700;
+}
+
+/* ---------- Header ---------- */
+header {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  color: white;
+  padding: 34px 20px 28px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 6px 0;
+  font-size: 1.9rem;
+  letter-spacing: 0.3px;
+}
+
+header p {
+  margin: 0;
+  opacity: 0.92;
+  font-size: 0.95rem;
+}
+
+/* ---------- Layout ---------- */
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+.card {
+  background: var(--surface);
+  border: none;
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 12px rgba(31, 20, 80, 0.06);
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+  color: var(--primary);
+}
+
+/* ---------- Form elements ---------- */
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--slate);
+  margin: 14px 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+select, textarea, input[type="text"], input[type="email"], input[type="password"], input[type="number"] {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-family: 'Inter', sans-serif;
+  resize: vertical;
+  background: #FCFCFE;
+  color: var(--text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+select:focus, textarea:focus, input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12);
+}
+
+button {
+  margin-top: 16px;
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(109, 40, 217, 0.25);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#statusMsg {
+  text-align: center;
+  font-size: 0.9rem;
+  min-height: 20px;
+  font-weight: 600;
+}
+
+a {
+  color: var(--primary);
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 0.9rem;
+  padding: 0;
+  margin-top: 0;
+  width: auto;
+}
+
+.link-btn:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.error-msg {
+  color: var(--alert);
+  font-size: 0.9rem;
+  text-align: center;
+  min-height: 20px;
+  font-weight: 600;
+}
+
+#profileSection p {
+  font-size: 0.85rem;
+  color: var(--slate);
+  margin-top: -8px;
+  margin-bottom: 4px;
+}
+
+/* ---------- Doubt cards ---------- */
+.doubt-item {
+  background: #FCFCFE;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+
+.doubt-item.flagged {
+  border-left: 4px solid var(--alert);
+}
+
+.doubt-subject {
+  display: inline-block;
+  background: linear-gradient(135deg, #FDE68A, #FBBF24);
+  color: #78350F;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+  margin-right: 4px;
+}
+
+.anon-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.flag-badge {
+  display: inline-block;
+  background: var(--alert-bg);
+  color: var(--alert);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+  margin-left: 4px;
+}
+
+.doubt-text {
+  margin: 6px 0 8px;
+  line-height: 1.55;
+  font-size: 0.98rem;
+}
+
+.doubt-time {
+  font-size: 0.72rem;
+  color: var(--slate-light);
+}
+
+/* ---------- Streak ---------- */
+.streak-row {
+  margin-bottom: 14px;
+}
+
+.streak-pill {
+  display: inline-block;
+  background: linear-gradient(135deg, #FB923C, var(--accent));
+  color: white;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+/* ---------- Role choice (login page) ---------- */
+.role-choice {
+  display: flex;
+  flex-direction: row;
+  gap: 14px;
+  max-width: 460px;
+  margin: 28px auto;
+  padding: 0 16px;
+}
+
+.role-btn {
+  flex: 1;
+  display: block;
+  background: var(--surface);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  padding: 26px 14px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 1.05rem;
+  font-family: 'Kalam', cursive;
+  box-shadow: 0 2px 12px rgba(31, 20, 80, 0.06);
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.role-btn:hover {
+  border-color: var(--primary);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(109, 40, 217, 0.18);
+}
+
+.role-btn .emoji {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.join-hint {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--slate);
+  max-width: 380px;
+  margin: 0 auto 24px;
+  line-height: 1.5;
+}
+
+/* ---------- Join page ---------- */
+.join-card {
+  max-width: 420px;
+  margin: 0 auto 20px;
+  text-align: center;
+}
+
+.join-card label {
+  text-align: left;
+}
+
+.join-input {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+/* ---------- Credentials / codes ---------- */
+.credential-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.cred-label {
+  font-size: 0.78rem;
+  color: var(--slate);
+  min-width: 90px;
+  font-weight: 600;
+}
+
+.cred-hint {
+  font-size: 0.75rem;
+  color: var(--slate-light);
+  margin: 8px 0 0;
+}
+
+.join-code {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  font-family: 'Courier New', monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 6px 14px;
+  border-radius: 8px;
+}
+
+.join-code-alt {
+  background: var(--teal);
+}
+
+.join-code-incharge {
+  background: var(--accent);
+}
+
+.copy-btn {
+  width: auto;
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  background: var(--slate);
+  margin-top: 0;
+  border-radius: 8px;
+}
+
+.copy-btn:hover {
+  background: #4b5563;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- Share buttons (teacher dashboard) ---------- */
+.share-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.share-btn {
+  width: auto;
+  padding: 9px 14px;
+  font-size: 0.82rem;
+  margin-top: 0;
+  background: linear-gradient(135deg, var(--teal), #14B8A6);
+}
+
+.share-btn-incharge {
+  background: linear-gradient(135deg, var(--accent), #FB7185);
+}
+
+/* ---------- Share section (group page) ---------- */
+.share-block {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  background: #FCFCFE;
+}
+
+.share-block:last-child {
+  margin-bottom: 0;
+}
+
+.share-block h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: var(--primary);
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+}
+
+/* ---------- Stats pills ---------- */
+.stats-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.stat-pill {
+  display: inline-block;
+  background: var(--border);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.stat-pill-green {
+  background: var(--confirm-bg);
+  color: var(--confirm);
+}
+
+.stat-pill-orange {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+/* ---------- Group list (teacher/incharge dashboards) ---------- */
+.group-item {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.group-name {
+  font-weight: 700;
+  font-family: 'Kalam', cursive;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.open-link {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white !important;
+  padding: 9px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: transform 0.12s ease;
+  display: inline-block;
+}
+
+.open-link:hover {
+  transform: translateY(-1px);
+}
+
+/* ---------- Roster ---------- */
+.roster-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.roster-row:last-child {
+  border-bottom: none;
+}
+
+/* ---------- Reply / moderation / reports ---------- */
+.reply-box {
+  background: var(--confirm-bg);
+  border-left: 3px solid var(--confirm);
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+
+.reply-form {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.reply-form input {
+  flex: 1;
+  min-width: 140px;
+  padding: 9px 11px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+.reply-form button {
+  width: auto;
+  margin-top: 0;
+  padding: 9px 16px;
+  font-size: 0.85rem;
+  background: linear-gradient(135deg, var(--teal), #14B8A6);
+}
+
+.delete-reply-btn {
+  width: auto;
+  padding: 9px 14px;
+  font-size: 0.82rem;
+  background: var(--alert) !important;
+  margin-top: 0;
+}
+
+.report-btn {
+  background: none;
+  border: none;
+  color: var(--slate-light);
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 6px 0;
+  margin-top: 6px;
+  text-decoration: underline;
+  width: auto;
+  box-shadow: none;
+}
+
+.report-btn:hover {
+  color: var(--alert);
+  transform: none;
+  box-shadow: none;
+}
+
+.reviewed-btn {
+  width: auto;
+  padding: 7px 14px;
+  font-size: 0.8rem;
+  background: linear-gradient(135deg, var(--teal), #14B8A6);
+  margin-top: 8px;
+}
+
+.identity-reveal {
+  background: var(--alert-bg);
+  border-left: 3px solid var(--alert);
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-top: 8px;
+  font-size: 0.85rem;
+}
+
+/* ---------- Top bar ---------- */
+.top-bar {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 14px 16px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--slate);
+}
+
+.top-bar button {
+  width: auto;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  background: var(--slate);
+  margin-top: 0;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .role-btn, button {
+    transition: none;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.6rem;
+  }
+  .card {
+    padding: 18px;
+  }
+  .role-choice {
+    flex-direction: column;
+  }
+}

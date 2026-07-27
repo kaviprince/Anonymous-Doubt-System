@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doubt Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1 id="groupTitle">📚 Loading group...</h1>
+    <p id="roleLabel"></p>
+  </header>
+
+  <main>
+    <!-- Shown to a student whose request hasn't been accepted yet -->
+    <section class="card" id="waitingSection" style="display:none;">
+      <h2 id="waitingTitle">⏳ Waiting for approval</h2>
+      <p id="waitingText">Your teacher needs to accept your join request before you can post doubts.</p>
+    </section>
+
+    <!-- Only shown to accepted students -->
+    <section class="card" id="askSection" style="display:none;">
+      <div class="streak-row" id="streakRow" style="display:none;">
+        <span class="streak-pill">🔥 <span id="streakCount">0</span> day streak</span>
+      </div>
+      <h2>Ask a Doubt</h2>
+      <textarea id="doubtText" rows="4" placeholder="Type your doubt here..." style="width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:8px;"></textarea>
+      <button id="submitBtn">Submit Anonymously</button>
+      <p id="statusMsg" style="text-align:center; min-height:20px; color:#059669;"></p>
+    </section>
+
+    <!-- Only shown to the teacher -->
+    <section class="card" id="shareSection" style="display:none;">
+      <h2>Share This Subject</h2>
+      <div class="share-block">
+        <h3>👨‍🎓 Share with Students</h3>
+        <div class="credential-row">
+          <span class="cred-label">Code:</span>
+          <span class="join-code" id="shareJoinCode">—</span>
+          <button class="copy-btn" id="copyJoinCode">Copy</button>
+        </div>
+        <div class="credential-row">
+          <span class="cred-label">Password:</span>
+          <span class="join-code join-code-alt" id="sharePassword">—</span>
+          <button class="copy-btn" id="copyPassword">Copy</button>
+        </div>
+      </div>
+      <div class="share-block">
+        <h3>🛡️ Share with Class Incharge</h3>
+        <div class="credential-row">
+          <span class="cred-label">Join Code:</span>
+          <span class="join-code" id="shareJoinCode2">—</span>
+          <button class="copy-btn" id="copyJoinCode2">Copy</button>
+        </div>
+        <div class="credential-row">
+          <span class="cred-label">Incharge Code:</span>
+          <span class="join-code join-code-incharge" id="shareInchargeCode">—</span>
+          <button class="copy-btn" id="copyInchargeCode">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="requestsSection" style="display:none;">
+      <h2>Join Requests</h2>
+      <div id="requestList">Loading...</div>
+    </section>
+
+    <section class="card" id="rosterSection" style="display:none;">
+      <h2> Accepted Students </h2>
+      <div id="rosterList">Loading...</div>
+    </section>
+
+    <section class="card" id="doubtsSection">
+      <h2>Doubts</h2>
+      <div id="doubtList">Loading...</div>
+    </section>
+
+    <p style="text-align:center;"><a href="login.html">&larr; Back to Home</a></p>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="ai-config.js"></script>
+  <script src="moderation.js"></script>
+  <script src="classify.js"></script>
+  <script src="group.js"></script>
+</body>
+</html>

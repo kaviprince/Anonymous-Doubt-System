@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Dashboard — Anonymous Doubt Box</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>🧑‍🏫 Teacher Dashboard</h1>
+    <p id="headerSub">Manage your subject groups</p>
+  </header>
+
+  <main>
+    <!-- Shown when NOT logged in -->
+    <section class="card" id="authSection">
+      <h2 id="authTitle">Log In</h2>
+      <label for="email">Email</label>
+      <input type="email" id="email" style="width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:8px;">
+
+      <label for="password">Password</label>
+      <input type="password" id="password" style="width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:8px;">
+
+      <button id="authActionBtn">Log In</button>
+      <p class="error-msg" id="authError"></p>
+      <p style="text-align:center; margin-top:10px;">
+        <button class="link-btn" id="toggleAuthMode">Need an account? Sign up</button>
+      </p>
+      <p style="text-align:center; margin-top:6px;">
+        <button class="link-btn" id="forgotPasswordBtn">Forgot password?</button>
+      </p>
+    </section>
+
+    <!-- Shown after sign-up, until the teacher clicks the verification link in their email -->
+    <section class="card" id="verifySection" style="display:none;">
+      <h2>Verify Your Email</h2>
+      <p>We've sent a verification link to your email. Please click it, then come back and press "I've Verified".</p>
+      <button id="resendVerifyBtn">Resend Verification Email</button>
+      <button id="checkVerifyBtn">I've Verified — Continue</button>
+      <p class="error-msg" id="verifyError"></p>
+    </section>
+
+    <!-- Shown once, first time, before dashboard -->
+    <section class="card" id="profileSection" style="display:none;">
+      <h2>Complete Your Profile</h2>
+      <label for="fullName">Full Name *</label>
+      <input type="text" id="fullName" style="width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:8px;">
+
+      <label for="profession">Profession</label>
+      <input type="text" id="profession" placeholder="e.g. Physics Teacher" style="width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:8px;">
+
+      <label for="contactNo">Contact Number</label>
+      <input type="text" id="contactNo" placeholder="e.g. 9876543210" style="width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:8px;">
+
+      <button id="saveProfileBtn">Save & Continue</button>
+      <p class="error-msg" id="profileError"></p>
+    </section>
+
+    <!-- Shown when logged in -->
+    <div id="dashboardSection" style="display:none;">
+      <div class="top-bar">
+        <span id="welcomeMsg"></span>
+        <button id="logoutBtn">Log Out</button>
+      </div>
+
+      <section class="card">
+        <h2>Create a New Group</h2>
+        <label for="subjectName">Subject / Class Name</label>
+        <input type="text" id="subjectName" placeholder="e.g. Physics - Class 10B" style="width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:8px;">
+
+        <label for="maxStudents">Max Students (optional)</label>
+        <input type="number" id="maxStudents" placeholder="e.g. 40" min="1" style="width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:8px;">
+
+        <button id="createGroupBtn">Create Group</button>
+        <p class="error-msg" id="createError"></p>
+      </section>
+
+      <section class="card">
+        <h2>Your Groups</h2>
+        <div id="groupList">Loading...</div>
+      </section>
+    </div>
+
+    <p style="text-align:center;"><a href="login.html">&larr; Back</a></p>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="teacher.js"></script>
+</body>
+</html>

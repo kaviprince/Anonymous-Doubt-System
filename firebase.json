@@ -1,0 +1,7 @@
+{
+  "hosting": {
+    "site": "anonymous-doubt-asking-s-f37b3",
+    "public": ".",
+    "ignore": ["firebase.json", ".firebaserc", "**/.*", "**/node_modules/**", "*.rules"]
+  }
+}
